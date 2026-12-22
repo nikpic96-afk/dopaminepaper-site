@@ -88,6 +88,24 @@
   };
 })();
 </script>
+<!-- GA4 + UTM + Freebie/Lava Event Tracking -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4DFVW22DXE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-4DFVW22DXE', { send_page_view: true });
+  document.addEventListener('click', function(e) {
+    var a = e.target.closest('a');
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.includes('.pdf')) {
+      gtag('event', 'freebie_download', { link_url: h, page_path: location.pathname });
+    } else if (h.includes('lava.top')) {
+      gtag('event', 'lava_click', { link_url: h, page_path: location.pathname });
+    }
+  }, true);
+</script>
 </head>
 <body>
   <header>
